@@ -24,6 +24,30 @@
           "value": "这个猜想问，在最优的全色着色中合并单现颜色，能否达到双全色数。若等式成立，就能得到命题 3 所述的分裂图中完全独立生成树最大数量的界。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty edge prevents a positive palette from covering it. An empty edge family permits edgewise vacuity, and any undefined extremum fails its defining hypothesis. A singleton count is at most its palette size, so the right side of the equality is nonnegative.",
+        "correspondence": {
+          "conclusion": "The asserted equality is b = p minus the ceiling of a divided by two. It is the positive universal proposition that Conjecture 1 asks about.",
+          "correspondence": "Fin k supplies the palette, edge image equality checks color coverage, and finite fiber cardinality checks global multiplicity. Witnesses and universal inequalities specify the three extrema used by the equality.",
+          "definitions": "Section 2, pp. 3–4, defines the hypergraph, the two colorings and their maxima. Section 3, pp. 6–7, defines the singleton minimum, whose optimum specialization appears in §5, pp. 15–16.",
+          "hypotheses": "For a finite vertex set and hyperedge family, the frozen assumptions require attainable extrema with universal bounds over their respective feasible counts and optimal colorings.",
+          "reviewer": "site-review-K8N74_OR88CbNu693Mp7VdtAhYohUyYTCwzl08lGp-o",
+          "scope": "The question covers finite hypergraphs with attained extrema. The §5 discussion of pairing motivates the equality, the numerical tests illustrate it, and Proposition 3 applies it conditionally to split graphs.",
+          "source_statement": "Section 5, Eq. (5.1) and Conjecture 1, pp. 16–17, asks whether the bipanchromatic maximum equals the panchromatic maximum minus the upward-rounded half of the minimum singleton count at that optimum."
+        },
+        "dependencies": "The source target imports Mathlib for finite sets, finite types, natural order and ceiling division. The separately submitted disproof imports the fixed TrureTuring module.",
+        "domains": "The vertex set is a finite type with decidable equality. Hyperedges are finite vertex subsets and color counts are natural numbers. The colors of a palette of size k are represented by Fin k.",
+        "evidence": {
+          "audit_sha256": "a8162997069c7b0fb0890628d72e92a85c91e66c1bbdc0568dece535c8ba1f66",
+          "owner_pull_request": 1,
+          "proposal_sha256": "24975e0e465f3e1af6b7e54ed226b35644fb4b491ab705a2f7e7a92bef60ffa5"
+        },
+        "nonvacuity": "The fixed upstream witness has six vertices and three distinct nonempty edges. Its attained maxima are four and three, and the attained singleton minimum at four colors is three.",
+        "preparer": "site-publication-53f7df3095bda63a4cecc7e162643f71012ecf6c",
+        "reviewer": "site-review-K8N74_OR88CbNu693Mp7VdtAhYohUyYTCwzl08lGp-o",
+        "source_sha256": "189fe7f76772e9e92d3704c886dc24d8f67ce1e6e1e2ceb2b556caa515162e7d",
+        "target_digest": "b725c711be39db6d7642259601cf0a2d3260eff9d73bb1368943fa7a4c8ff26a"
+      },
       "source": {
         "authors": [
           "Mohammed Lalou",
@@ -37,7 +61,7 @@
         "revision": "53f7df3095bda63a4cecc7e162643f71012ecf6c",
         "sha256": "189fe7f76772e9e92d3704c886dc24d8f67ce1e6e1e2ceb2b556caa515162e7d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b725c711be39db6d7642259601cf0a2d3260eff9d73bb1368943fa7a4c8ff26a"
     }
   }
