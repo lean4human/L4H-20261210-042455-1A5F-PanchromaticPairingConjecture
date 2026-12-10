@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The representation permits isolated vertices and empty edge families. The attained-extremum hypotheses govern cases in which an extremum is undefined.",
+      "clause": "finite-hypergraph",
+      "conclusion": "The universal equality applies to the three attained extrema associated with any such hypergraph, as explicitly guarded in the frozen assumptions.",
+      "definitions": "A finset of finsets represents the set of subsets of the finite vertex set. Hyperedge membership is the outer membership relation.",
+      "dependencies": "The target uses Mathlib finite sets and the Fintype and DecidableEq instances for V to represent finite vertex subsets.",
+      "hypotheses": "The vertex type carries Fintype and DecidableEq. These instances supply finite enumeration and equality for the set representation.",
+      "nonvacuity": "The fixed upstream six-vertex example has three distinct four-element edges and all six vertices lie in their union.",
+      "quantifiers": "The target quantifies over every finite vertex type and every hyperedge family on that type. A finite set of vertices can be relabelled by a finite type in this universe.",
+      "scope_and_credit": "Section 2, pp. 3–4, defines a hypergraph by its vertex set and hyperedge family. Section 5 states Conjecture 1 for hypergraphs in general.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty edge rules out a positive palette. When the edge family is empty the edgewise condition is vacuous, so the maximum still requires a witness and a bound.",
+      "clause": "panchromatic-coloring",
+      "conclusion": "Panchromatic H k c is the source requirement that every hyperedge sees every prescribed color under the vertex assignment c.",
+      "definitions": "Equality between the image of an edge under c and the full Fin k palette says that each color appears somewhere in that edge.",
+      "dependencies": "Finset.image computes the colors present in an edge, and Finset.univ enumerates the colors of Fin k.",
+      "hypotheses": "The domain is V and the palette is Fin k. The edgewise requirement applies to every member of the hyperedge family.",
+      "nonvacuity": "The four-color assignment in the fixed six-vertex example covers the full palette in each of its three edges.",
+      "quantifiers": "For a given natural number k, a coloring assigns one palette element to each vertex. The predicate then checks every edge of H.",
+      "scope_and_credit": "Section 2, p. 4, gives the every-color-in-each-edge definition. For a palette with at least two colors it also implies the nonmonochromatic property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-vertex color fiber fails the lower bound. An empty palette can have a total coloring only when the vertex type is empty.",
+      "clause": "bipanchromatic-coloring",
+      "conclusion": "The bipanchromatic predicate combines complete palette coverage in each edge with at least two occurrences of each color across V.",
+      "definitions": "Finset.univ.filter selects all vertices assigned the specified color, and its cardinality is constrained to be at least two.",
+      "dependencies": "The definition depends on Panchromatic and on filtering the full finite vertex enumeration with equality in Fin k.",
+      "hypotheses": "A bipanchromatic witness must first satisfy Panchromatic H k c and then meet the multiplicity condition on the full vertex set for each color.",
+      "nonvacuity": "The fixed six-vertex example has a bipanchromatic three-coloring. Its three classes each have two vertices across V.",
+      "quantifiers": "The fiber bound is universal over the k palette elements. It is imposed in addition to the universal edgewise panchromatic condition.",
+      "scope_and_credit": "Section 2, p. 4, counts occurrences in H as a whole. Appendix A.2 expresses the same bound by summing over all vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unused color has fiber size zero and contributes zero. A color represented on multiple vertices likewise contributes zero.",
+      "clause": "unique-color",
+      "conclusion": "Singleton colors and uniquely colored vertices are in bijection by assigning to each singleton color its unique vertex.",
+      "definitions": "The inner filter forms a color fiber on V. The outer filter selects exactly the palette elements whose fibers have cardinality one.",
+      "dependencies": "Both cardinalities use finite enumerations, one of the vertex set and one of the palette.",
+      "hypotheses": "The count is defined for any coloring function. The minimum later restricts its use to panchromatic colorings of the prescribed size.",
+      "nonvacuity": "The exhibited panchromatic four-coloring in the fixed witness has exactly three singletons and one class of size three.",
+      "quantifiers": "For every color label in Fin k the count tests whether exactly one vertex has that label, then counts all labels that pass.",
+      "scope_and_credit": "Section 2, p. 4, describes a unique color globally. Section 3, pp. 6–7, states the corresponding minimum using uniquely colored vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no feasible coloring its existential fails. With feasible counts unbounded above its universal inequality fails.",
+      "clause": "maximum-color-counts",
+      "conclusion": "Together, attainment and the universal upper bounds identify exactly the two maximum feasible palette sizes of Section 2.",
+      "definitions": "IsPanchromaticMaximum represents the source panchromatic number p, and IsBipanchromaticMaximum represents the bipanchromatic number b.",
+      "dependencies": "The maximum predicates use the previously defined coloring predicates, natural-number order, and functions to Fin p or Fin b.",
+      "hypotheses": "Each upper bound ranges over feasible color counts for its own predicate. The witnesses for p and b are allowed to be different.",
+      "nonvacuity": "The fixed upstream result supplies both the witnesses and the all-color-count upper bounds at p equal to four and b equal to three.",
+      "quantifiers": "For each of p and b there exists an attaining coloring, and every natural number k admitting the corresponding coloring is bounded above by that extremum.",
+      "scope_and_credit": "Section 2, p. 4, gives both maxima. The frozen assumptions make their attainment and their ranges over all feasible counts explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The minimum excludes other palette sizes and non-panchromatic assignments. Every singleton count is between zero and the size of the palette.",
+      "clause": "minimum-singleton-colors",
+      "conclusion": "The minimum is the least achievable global singleton count over panchromatic colorings at the optimum, with attainment as well as the universal lower bound.",
+      "definitions": "In the target p is the attained panchromatic maximum, so a represents alpha at that optimum. The statement defines alpha at a general feasible k.",
+      "dependencies": "The minimum uses the Panchromatic predicate and singletonCount together, and its value lives in the natural numbers.",
+      "hypotheses": "The target supplies both the panchromatic maximum predicate and the panchromatic restriction within the singleton minimum predicate.",
+      "nonvacuity": "The fixed result certifies that every panchromatic four-coloring of its hypergraph has at least three singleton colors and that three is attained.",
+      "quantifiers": "There exists a panchromatic coloring with p colors achieving a, and a is a lower bound on singletonCount for every panchromatic coloring with that same palette size.",
+      "scope_and_credit": "Section 3, pp. 6–7, defines alpha at a fixed palette size. Section 5, pp. 15–16, specializes it to the panchromatic maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source gives no convention for undefined extrema. A nonattained value cannot satisfy its witness condition and an unbounded feasible set cannot satisfy its maximum condition.",
+      "clause": "attained-extrema",
+      "conclusion": "The three antecedents identify the actual values referred to by the symbols in Eq. (5.1), so the consequent asserts the stated equality at those values.",
+      "definitions": "The two maxima combine existence with upper bounds, and the minimum combines existence with a lower bound at exactly p colors.",
+      "dependencies": "The implication uses the three local extrema predicates. Each follows its own feasibility domain as specified by the source definitions.",
+      "hypotheses": "All three extremum predicates must hold simultaneously for the conclusion to apply. This makes the defined numerical extrema in the frozen source explicit.",
+      "nonvacuity": "All three antecedents occur together in the fixed six-vertex counterexample, which satisfies the ordinary source definitions.",
+      "quantifiers": "The implication is checked for each finite hypergraph and each triple of natural numbers. Each antecedent constrains its own witnesses and comparison domain.",
+      "scope_and_credit": "The explicit attainment wording is in the frozen assumptions. The paper states the equality using its already-defined extremal numbers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality a ≤ p follows from counting a subset of the palette. Consequently the integral subtraction in the source is represented faithfully by natural-number subtraction, including when a is odd.",
+      "clause": "conjectured-equality",
+      "conclusion": "The positive proposition sets b equal to p minus ceiling division of a by two. The fixed TrureTuring declaration proves its negation.",
+      "definitions": "The variables b, p and a represent the bipanchromatic maximum, the panchromatic maximum and the singleton minimum at p. Ceiling division by two applies to a.",
+      "dependencies": "The target depends on the three extrema predicates and Mathlib natural-number ceiling division. The prior refutation is used in the separate Solution.lean.",
+      "hypotheses": "The two maximum predicates and the minimum predicate require attainment and their respective bounds. The source uses these extrema in the equality.",
+      "nonvacuity": "The fixed six-vertex witness meets all three hypotheses at p = 4, b = 3 and a = 3, where the displayed right side is two.",
+      "quantifiers": "The target quantifies over V, H and all three natural-number extrema, then assumes their three defining predicates before asserting the equality.",
+      "scope_and_credit": "The four paper authors state this equality in §5, Eq. (5.1) and Conjecture 1. TrureTuring is credited for the later formal refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "24975e0e465f3e1af6b7e54ed226b35644fb4b491ab705a2f7e7a92bef60ffa5",
+  "repository": "lean4human/L4H-20261210-042455-1A5F-PanchromaticPairingConjecture",
+  "reviewer_operation": "site-review-K8N74_OR88CbNu693Mp7VdtAhYohUyYTCwzl08lGp-o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact frozen README excerpts and Target.lean fragments cover the finite hypergraph, edgewise coverage, global multiplicity, globally unique colors, and both attained maxima. The singleton-minimum clause covers the general fixed palette, the attainment clause fixes that palette to the panchromatic optimum, and the last clause covers the universal equality. This matches §2, §§3 and 5, Eq. (5.1) and Conjecture 1, with Appendix A corroborating the optimization domains. The paper proves bounds on the two coloring numbers and gives computational tests. Its stated conjecture remains the full equality. The fixed TrureTuring disproof is credited separately.",
+  "source_digest": "189fe7f76772e9e92d3704c886dc24d8f67ce1e6e1e2ceb2b556caa515162e7d",
+  "target_id": "proposition"
+}

@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H=(V,E)$ be a finite hypergraph, with vertex set $V$ and a family $E$ of subsets of $V$.",
+      "id": "finite-hypergraph",
+      "lean_fragment": "private abbrev Hypergraph (V : Type) [DecidableEq V] := Finset (Finset V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A panchromatic $k$-coloring assigns one of $k$ colors to each vertex so that each hyperedge contains every color.",
+      "id": "panchromatic-coloring",
+      "lean_fragment": "private def Panchromatic {V : Type} [Fintype V] [DecidableEq V]\n    (H : Hypergraph V) (k : Nat) (c : V -> Fin k) : Prop :=\n  ∀ e ∈ H, e.image c = Finset.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is bipanchromatic if each of the $k$ colors occurs on at least two vertices of $V$.",
+      "id": "bipanchromatic-coloring",
+      "lean_fragment": "private def Bipanchromatic {V : Type} [Fintype V] [DecidableEq V]\n    (H : Hypergraph V) (k : Nat) (c : V -> Fin k) : Prop :=\n  Panchromatic H k c ∧\n    ∀ color : Fin k, 2 <= (Finset.univ.filter fun v => c v = color).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A color is unique if it occurs on exactly one vertex of $V$.",
+      "id": "unique-color",
+      "lean_fragment": "private def singletonCount {V : Type} [Fintype V] [DecidableEq V]\n    {k : Nat} (c : V -> Fin k) : Nat :=\n  (Finset.univ.filter fun color =>\n    (Finset.univ.filter fun v => c v = color).card = 1).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\chi_p(H)$ and $\\chi_p^2(H)$ be the largest attainable numbers of colors in a panchromatic and a bipanchromatic coloring, respectively.",
+      "id": "maximum-color-counts",
+      "lean_fragment": "private def IsPanchromaticMaximum {V : Type} [Fintype V] [DecidableEq V]\n    (H : Hypergraph V) (p : Nat) : Prop :=\n  (Exists fun c : V -> Fin p => Panchromatic H p c) ∧\n    ∀ k : Nat, (Exists fun c : V -> Fin k => Panchromatic H k c) -> k <= p\n\nprivate def IsBipanchromaticMaximum {V : Type} [Fintype V] [DecidableEq V]\n    (H : Hypergraph V) (b : Nat) : Prop :=\n  (Exists fun c : V -> Fin b => Bipanchromatic H b c) ∧\n    ∀ k : Nat, (Exists fun c : V -> Fin k => Bipanchromatic H k c) -> k <= b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\alpha_k(H)$ be the minimum number of unique colors over all panchromatic $k$-colorings of $H$.",
+      "id": "minimum-singleton-colors",
+      "lean_fragment": "private def IsSingletonMinimum {V : Type} [Fintype V] [DecidableEq V]\n    (H : Hypergraph V) (p a : Nat) : Prop :=\n  (Exists fun c : V -> Fin p => Panchromatic H p c ∧ singletonCount c = a) ∧\n    ∀ c : V -> Fin p, Panchromatic H p c -> a <= singletonCount c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equality is asserted whenever the stated extrema are attained. Each maximum is taken over all feasible color counts. The minimum is taken over all panchromatic colorings with exactly $\\chi_p(H)$ colors.",
+      "id": "attained-extrema",
+      "lean_fragment": "IsPanchromaticMaximum H p ->\n    IsBipanchromaticMaximum H b ->\n    IsSingletonMinimum H p a ->",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following equality hold for every such hypergraph?\n\n$$\\chi_p^2(H)=\\chi_p(H)-\\left\\lceil\\frac{\\alpha_{\\chi_p(H)}(H)}{2}\\right\\rceil.$$",
+      "id": "conjectured-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (H : Hypergraph V) (p b a : Nat),\n    IsPanchromaticMaximum H p ->\n    IsBipanchromaticMaximum H b ->\n    IsSingletonMinimum H p a ->\n    b = p - a ⌈/⌉ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-53f7df3095bda63a4cecc7e162643f71012ecf6c",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses both maxima by attainment and all feasible upper bounds, the singleton minimum by attainment and a lower bound across all optimal panchromatic colorings, and the source equality by natural-number ceiling division.",
+      "credit": "Mohammed Lalou, Nader Mbarek, Abdallah Skender, and Olivier Togni posed Conjecture 1 in arXiv:2512.15486v2, §5. TrureTuring supplies the later formal refutation in its fixed PanchromaticPairingConjectureRefutation.result declaration.",
+      "motivation": "The authors ask whether pairing the singleton colors in an optimal panchromatic coloring reaches the bipanchromatic maximum. Proposition 3 records the resulting conditional bounds on the number of completely independent spanning trees in a split graph.",
+      "statement": "Let $H=(V,E)$ be a finite hypergraph, with vertex set $V$ and a family $E$ of subsets of $V$. A panchromatic $k$-coloring assigns one of $k$ colors to each vertex so that each hyperedge contains every color. It is bipanchromatic if each of the $k$ colors occurs on at least two vertices of $V$. A color is unique if it occurs on exactly one vertex of $V$.\n\nLet $\\chi_p(H)$ and $\\chi_p^2(H)$ be the largest attainable numbers of colors in a panchromatic and a bipanchromatic coloring, respectively. Let $\\alpha_k(H)$ be the minimum number of unique colors over all panchromatic $k$-colorings of $H$.\n\nDoes the following equality hold for every such hypergraph?\n\n$$\\chi_p^2(H)=\\chi_p(H)-\\left\\lceil\\frac{\\alpha_{\\chi_p(H)}(H)}{2}\\right\\rceil.$$",
+      "title": "Lalou–Mbarek–Skender–Togni conjecture on panchromatic color pairing"
+    },
+    "zh": {
+      "contribution": "形式化用可达性及全称界刻画两个最大值和全色最优着色上的单现颜色数最小值，再用自然数向上取整除法表达原文所问的等式。",
+      "credit": "Mohammed Lalou、Nader Mbarek、Abdallah Skender 和 Olivier Togni 在 arXiv:2512.15486v2 第 5 节提出猜想 1。TrureTuring 的固定声明 PanchromaticPairingConjectureRefutation.result 给出后续形式化否证。",
+      "motivation": "论文考察最优全色着色中对单现颜色作配对合并能否达到双全色数。第 5 节命题 3 给出该猜想成立时分裂图中完全独立生成树最大数量的上下界。",
+      "statement": "设 $H=(V,E)$ 为有限超图，其中 $V$ 是顶点集，$E$ 是由 $V$ 的子集组成的超边族。全色 $k$-着色给每个顶点赋予 $k$ 种颜色中的一种，使每条超边都含有所有颜色。如果这 $k$ 种颜色中的每一种都在 $V$ 的至少两个顶点上出现，则称该着色为双全色着色。如果某种颜色恰好在 $V$ 的一个顶点上出现，则称它为单现颜色。\n\n记 $\\chi_p(H)$ 和 $\\chi_p^2(H)$ 分别为全色着色和双全色着色所能达到的最大颜色数。记 $\\alpha_k(H)$ 为 $H$ 的所有全色 $k$-着色中单现颜色数的最小值。\n\n是否每个这样的超图都满足下式？\n\n$$\\chi_p^2(H)=\\chi_p(H)-\\left\\lceil\\frac{\\alpha_{\\chi_p(H)}(H)}{2}\\right\\rceil.$$",
+      "title": "Lalou–Mbarek–Skender–Togni 的全色着色配对猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042455-1A5F-PanchromaticPairingConjecture",
+  "review_scope": {
+    "boundary_cases": "An empty edge prevents a positive palette from covering it. An empty edge family permits edgewise vacuity, and any undefined extremum fails its defining hypothesis. A singleton count is at most its palette size, so the right side of the equality is nonnegative.",
+    "correspondence": {
+      "conclusion": "The asserted equality is b = p minus the ceiling of a divided by two. It is the positive universal proposition that Conjecture 1 asks about.",
+      "correspondence": "Fin k supplies the palette, edge image equality checks color coverage, and finite fiber cardinality checks global multiplicity. Witnesses and universal inequalities specify the three extrema used by the equality.",
+      "definitions": "Section 2, pp. 3–4, defines the hypergraph, the two colorings and their maxima. Section 3, pp. 6–7, defines the singleton minimum, whose optimum specialization appears in §5, pp. 15–16.",
+      "hypotheses": "For a finite vertex set and hyperedge family, the frozen assumptions require attainable extrema with universal bounds over their respective feasible counts and optimal colorings.",
+      "reviewer": "site-review-K8N74_OR88CbNu693Mp7VdtAhYohUyYTCwzl08lGp-o",
+      "scope": "The question covers finite hypergraphs with attained extrema. The §5 discussion of pairing motivates the equality, the numerical tests illustrate it, and Proposition 3 applies it conditionally to split graphs.",
+      "source_statement": "Section 5, Eq. (5.1) and Conjecture 1, pp. 16–17, asks whether the bipanchromatic maximum equals the panchromatic maximum minus the upward-rounded half of the minimum singleton count at that optimum."
+    },
+    "dependencies": "The source target imports Mathlib for finite sets, finite types, natural order and ceiling division. The separately submitted disproof imports the fixed TrureTuring module.",
+    "domains": "The vertex set is a finite type with decidable equality. Hyperedges are finite vertex subsets and color counts are natural numbers. The colors of a palette of size k are represented by Fin k.",
+    "nonvacuity": "The fixed upstream witness has six vertices and three distinct nonempty edges. Its attained maxima are four and three, and the attained singleton minimum at four colors is three.",
+    "preparer": "site-publication-53f7df3095bda63a4cecc7e162643f71012ecf6c",
+    "reviewer": "site-review-K8N74_OR88CbNu693Mp7VdtAhYohUyYTCwzl08lGp-o",
+    "source_sha256": "189fe7f76772e9e92d3704c886dc24d8f67ce1e6e1e2ceb2b556caa515162e7d",
+    "target_digest": "b725c711be39db6d7642259601cf0a2d3260eff9d73bb1368943fa7a4c8ff26a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammed Lalou",
+      "Nader Mbarek",
+      "Abdallah Skender",
+      "Olivier Togni"
+    ],
+    "locator": "§5, Conjecture 1, printed and PDF p. 17. Equation (5.1) is on p. 16.",
+    "path": "README.md",
+    "prior_credit": "Mohammed Lalou, Nader Mbarek, Abdallah Skender, and Olivier Togni pose Conjecture 1 in §5. TrureTuring gives a Lean refutation via a six-vertex hypergraph with three four-element hyperedges.",
+    "revision": "53f7df3095bda63a4cecc7e162643f71012ecf6c",
+    "sha256": "189fe7f76772e9e92d3704c886dc24d8f67ce1e6e1e2ceb2b556caa515162e7d"
+  },
+  "source_digest": "189fe7f76772e9e92d3704c886dc24d8f67ce1e6e1e2ceb2b556caa515162e7d",
+  "sources": {
+    "README.md": {
+      "sha256": "189fe7f76772e9e92d3704c886dc24d8f67ce1e6e1e2ceb2b556caa515162e7d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate abbrev Hypergraph (V : Type) [DecidableEq V] := Finset (Finset V)\n\nprivate def Panchromatic {V : Type} [Fintype V] [DecidableEq V]\n    (H : Hypergraph V) (k : Nat) (c : V -> Fin k) : Prop :=\n  ∀ e ∈ H, e.image c = Finset.univ\n\nprivate def Bipanchromatic {V : Type} [Fintype V] [DecidableEq V]\n    (H : Hypergraph V) (k : Nat) (c : V -> Fin k) : Prop :=\n  Panchromatic H k c ∧\n    ∀ color : Fin k, 2 <= (Finset.univ.filter fun v => c v = color).card\n\nprivate def singletonCount {V : Type} [Fintype V] [DecidableEq V]\n    {k : Nat} (c : V -> Fin k) : Nat :=\n  (Finset.univ.filter fun color =>\n    (Finset.univ.filter fun v => c v = color).card = 1).card\n\nprivate def IsPanchromaticMaximum {V : Type} [Fintype V] [DecidableEq V]\n    (H : Hypergraph V) (p : Nat) : Prop :=\n  (Exists fun c : V -> Fin p => Panchromatic H p c) ∧\n    ∀ k : Nat, (Exists fun c : V -> Fin k => Panchromatic H k c) -> k <= p\n\nprivate def IsBipanchromaticMaximum {V : Type} [Fintype V] [DecidableEq V]\n    (H : Hypergraph V) (b : Nat) : Prop :=\n  (Exists fun c : V -> Fin b => Bipanchromatic H b c) ∧\n    ∀ k : Nat, (Exists fun c : V -> Fin k => Bipanchromatic H k c) -> k <= b\n\nprivate def IsSingletonMinimum {V : Type} [Fintype V] [DecidableEq V]\n    (H : Hypergraph V) (p a : Nat) : Prop :=\n  (Exists fun c : V -> Fin p => Panchromatic H p c ∧ singletonCount c = a) ∧\n    ∀ c : V -> Fin p, Panchromatic H p c -> a <= singletonCount c\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (H : Hypergraph V) (p b a : Nat),\n    IsPanchromaticMaximum H p ->\n    IsBipanchromaticMaximum H b ->\n    IsSingletonMinimum H p a ->\n    b = p - a ⌈/⌉ 2\n",
+    "state": "preparing",
+    "target_digest": "b725c711be39db6d7642259601cf0a2d3260eff9d73bb1368943fa7a4c8ff26a"
+  },
+  "target_id": "proposition"
+}
