@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042455-1A5F-PanchromaticPairingConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H=(V,E)$ be a finite hypergraph, with vertex set $V$ and a family $E$ of subsets of $V$. A panchromatic $k$-coloring assigns one of $k$ colors to each vertex so that each hyperedge contains every color. It is bipanchromatic if each of the $k$ colors occurs on at least two vertices of $V$. A color is unique if it occurs on exactly one vertex of $V$.\n\nLet $\\chi_p(H)$ and $\\chi_p^2(H)$ be the largest attainable numbers of colors in a panchromatic and a bipanchromatic coloring, respectively. Let $\\alpha_k(H)$ be the minimum number of unique colors over all panchromatic $k$-colorings of $H$.\n\nDoes the following equality hold for every such hypergraph?\n\n$$\\chi_p^2(H)=\\chi_p(H)-\\left\\lceil\\frac{\\alpha_{\\chi_p(H)}(H)}{2}\\right\\rceil.$$",
+          "title": "Lalou–Mbarek–Skender–Togni conjecture on panchromatic color pairing",
+          "value": "The conjecture asks whether merging colors that occur only once in an optimal panchromatic coloring attains the bipanchromatic number. The proposed equality would give a bound on the maximum number of completely independent spanning trees in a split graph, as stated in Proposition 3."
+        },
+        "zh": {
+          "statement": "设 $H=(V,E)$ 为有限超图，其中 $V$ 是顶点集，$E$ 是由 $V$ 的子集组成的超边族。全色 $k$-着色给每个顶点赋予 $k$ 种颜色中的一种，使每条超边都含有所有颜色。如果这 $k$ 种颜色中的每一种都在 $V$ 的至少两个顶点上出现，则称该着色为双全色着色。如果某种颜色恰好在 $V$ 的一个顶点上出现，则称它为单现颜色。\n\n记 $\\chi_p(H)$ 和 $\\chi_p^2(H)$ 分别为全色着色和双全色着色所能达到的最大颜色数。记 $\\alpha_k(H)$ 为 $H$ 的所有全色 $k$-着色中单现颜色数的最小值。\n\n是否每个这样的超图都满足下式？\n\n$$\\chi_p^2(H)=\\chi_p(H)-\\left\\lceil\\frac{\\alpha_{\\chi_p(H)}(H)}{2}\\right\\rceil.$$",
+          "title": "Lalou–Mbarek–Skender–Togni 的全色着色配对猜想",
+          "value": "这个猜想问，在最优的全色着色中合并单现颜色，能否达到双全色数。若等式成立，就能得到命题 3 所述的分裂图中完全独立生成树最大数量的界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammed Lalou",
+          "Nader Mbarek",
+          "Abdallah Skender",
+          "Olivier Togni"
+        ],
+        "locator": "§5, Conjecture 1, printed and PDF p. 17. Equation (5.1) is on p. 16.",
+        "path": "README.md",
+        "prior_credit": "Mohammed Lalou, Nader Mbarek, Abdallah Skender, and Olivier Togni pose Conjecture 1 in §5. TrureTuring gives a Lean refutation via a six-vertex hypergraph with three four-element hyperedges.",
+        "revision": "53f7df3095bda63a4cecc7e162643f71012ecf6c",
+        "sha256": "189fe7f76772e9e92d3704c886dc24d8f67ce1e6e1e2ceb2b556caa515162e7d"
+      },
+      "state": "preparing",
+      "target_digest": "b725c711be39db6d7642259601cf0a2d3260eff9d73bb1368943fa7a4c8ff26a"
+    }
+  }
 }
