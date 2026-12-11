@@ -24,6 +24,30 @@
           "value": "这个猜想问，在最优的全色着色中合并单现颜色，能否达到双全色数。若等式成立，就能得到命题 3 所述的分裂图中完全独立生成树最大数量的界。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty edges block positive palette coverage. Empty families permit vacuous coverage, leaving the first maximum unbounded. An unattained extremum fails its premise. A witnessed singleton count is at most the palette size, making the right-hand subtraction nonnegative.",
+        "correspondence": {
+          "conclusion": "The target asserts the equality of the bipanchromatic maximum and the panchromatic maximum minus the rounded-up half of the optimum singleton minimum.",
+          "correspondence": "Fin k supplies the palette, edge images express full coverage, and global fiber sizes capture occurrence counts. The extrema are given by witnesses and universal bounds.",
+          "definitions": "Section 2, pp. 3–4, defines the hypergraph, both coloring predicates and both maxima. Section 3, pp. 6–7, defines the singleton minimum, specialized at the panchromatic optimum in §5, pp. 15–16.",
+          "hypotheses": "The frozen statement assumes attainment of the panchromatic and bipanchromatic maxima over their respective feasible counts and of the singleton minimum over all colorings at the panchromatic maximum.",
+          "reviewer": "site-review-MMauT-oXwoUDn-cKp9DKBednEFLfUz7dU5_Pxn-zuHM",
+          "scope": "The target ranges over finite hypergraphs with the stated attainable extrema. Section 5 discusses the pairing construction and reports tests of the equality. Proposition 3 gives conditional bounds for split graphs.",
+          "source_statement": "Section 5, Eq. (5.1) on p. 16 and Conjecture 1 on p. 17, state the same equality for a hypergraph H."
+        },
+        "dependencies": "The target uses Mathlib for finite collections and natural-number ceiling division. The proof artifact accesses the fixed TrureTuring result by definitional equality of the two propositions.",
+        "domains": "The full vertex set is a finite type with decidable equality. The edge family is a finite set of finite vertex subsets. Each color count is natural and each assignment is a total function into its finite palette.",
+        "evidence": {
+          "audit_sha256": "769054d8c24997592aa4f6dadbc8412ba8cee24682465ba78808989428201ba4",
+          "owner_pull_request": 2,
+          "proposal_sha256": "a1cf080f90094bc619c513714e95c77ed9885600a1f11832082974ea19ff30f7"
+        },
+        "nonvacuity": "The six-vertex refutation has three nonempty four-element edges and jointly attained values p = 4, b = 3 and a = 3.",
+        "preparer": "site-publication-a1a810709c2120578da424b9db283a799432049c",
+        "reviewer": "site-review-MMauT-oXwoUDn-cKp9DKBednEFLfUz7dU5_Pxn-zuHM",
+        "source_sha256": "82783cc7eac5f44e24901b6dcab9787ece37cc5417cafb5621f1051f69bf8c9a",
+        "target_digest": "955c85a6604c1390d129575e0849c806b590ead17b16a521550a2bc5782cbf91"
+      },
       "source": {
         "authors": [
           "Mohammed Lalou",
@@ -37,7 +61,7 @@
         "revision": "a1a810709c2120578da424b9db283a799432049c",
         "sha256": "82783cc7eac5f44e24901b6dcab9787ece37cc5417cafb5621f1051f69bf8c9a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "955c85a6604c1390d129575e0849c806b590ead17b16a521550a2bc5782cbf91"
     }
   }
