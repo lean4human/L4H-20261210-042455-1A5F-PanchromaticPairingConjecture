@@ -34,11 +34,11 @@
         "locator": "§5, Conjecture 1, printed and PDF p. 17. Equation (5.1) is on p. 16.",
         "path": "README.md",
         "prior_credit": "Mohammed Lalou, Nader Mbarek, Abdallah Skender, and Olivier Togni pose Conjecture 1 in §5. TrureTuring gives a Lean refutation via a six-vertex hypergraph with three four-element hyperedges.",
-        "revision": "53f7df3095bda63a4cecc7e162643f71012ecf6c",
-        "sha256": "189fe7f76772e9e92d3704c886dc24d8f67ce1e6e1e2ceb2b556caa515162e7d"
+        "revision": "a1a810709c2120578da424b9db283a799432049c",
+        "sha256": "82783cc7eac5f44e24901b6dcab9787ece37cc5417cafb5621f1051f69bf8c9a"
       },
       "state": "preparing",
-      "target_digest": "b725c711be39db6d7642259601cf0a2d3260eff9d73bb1368943fa7a4c8ff26a"
+      "target_digest": "955c85a6604c1390d129575e0849c806b590ead17b16a521550a2bc5782cbf91"
     }
   }
 }
